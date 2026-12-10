@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nairobi DEGURBA and SDG 11.3.1</title>
+<meta name="description" content="Degree of urbanisation (DEGURBA) classification and SDG 11.3.1 for Nairobi County, 2000–2020, using open GHSL data in Google Earth Engine.">
+<style>
+  :root {
+    --bg: #ffffff; --fg: #1d2521; --muted: #5b6a62; --line: #dfe6e1;
+    --accent: #1f5c3a; --soft: #f1f6f3; --bar: #1f5c3a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111613; --fg: #e8eee9; --muted: #9db0a5; --line: #2a3530;
+      --accent: #6fcf97; --soft: #18211c; --bar: #6fcf97;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+    font: 16px/1.6 Calibri, "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 820px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 8px; color: var(--accent); }
+  h2 { font-size: 1.25rem; margin: 40px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  p { margin: 0 0 12px; }
+  .meta { color: var(--muted); font-size: .95rem; margin-bottom: 24px; }
+  .tag { display: inline-block; background: var(--soft); border: 1px solid var(--line);
+    border-radius: 999px; padding: 2px 10px; font-size: .85rem; margin-right: 6px; }
+  .findings { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin: 16px 0; }
+  .card { background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .card b { display: block; font-size: 1.6rem; color: var(--accent); line-height: 1.2; }
+  .card span { color: var(--muted); font-size: .92rem; }
+  .tablewrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; margin: 8px 0 4px; }
+  th, td { text-align: right; padding: 7px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; white-space: normal; }
+  th { color: var(--muted); font-weight: 600; font-size: .85rem; text-transform: uppercase; letter-spacing: .03em; }
+  .note { color: var(--muted); font-size: .9rem; }
+  .bar { display: inline-block; height: 8px; background: var(--bar); border-radius: 4px; vertical-align: middle; margin-left: 8px; }
+  figure { margin: 16px 0; }
+  figure img { max-width: 100%; border: 1px solid var(--line); border-radius: 8px; display: block; }
+  figcaption { color: var(--muted); font-size: .9rem; margin-top: 6px; }
+  code { background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; font-size: .92em; }
+  a { color: var(--accent); }
+  ul { padding-left: 20px; margin: 0 0 12px; }
+  li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<main>
+  <span class="tag">Independent project</span><span class="tag">December 2026</span>
+  <h1>How dense is Nairobi? DEGURBA classification and SDG 11.3.1, 2000–2020</h1>
+  <p class="meta">Mohamed Mohamud Omar · GIS and Earth observation · Nairobi, Kenya<br>
+  A demonstration of two UN urban monitoring methods on open data, run in Google Earth Engine. It is an independent exercise and not an official statistic.</p>
+
+  <h2>Summary</h2>
+  <div class="findings">
+    <div class="card"><b>+113%</b><span>Population growth in Nairobi County, 2000–2020 (2.35 to 5.01 million)</span></div>
+    <div class="card"><b>+23%</b><span>Growth in built-up area over the same period (82.5 to 101.1 km²)</span></div>
+    <div class="card"><b>0.27</b><span>SDG 11.3.1 ratio of land consumption to population growth, 2000–2020</span></div>
+    <div class="card"><b>97%</b><span>Share of residents living in the “urban centre” class (about 49% of the county’s area)</span></div>
+  </div>
+  <p>Across 2000–2020, Nairobi County’s population grew much faster than its built-up area. The SDG 11.3.1 ratio is about 0.27, far below 1, so within the county boundary the city has been densifying and not sprawling. The pattern holds in both decades. Almost all residents live in grid cells classed as urban centre, and about a third of the county’s area is rural-density land.</p>
+
+  <h2>Map: degree of urbanisation, 2020</h2>
+  <figure>
+    <img src="nairobi_degurba.png" alt="DEGURBA classification of Nairobi County, 2020" onerror="this.style.display='none'">
+    <figcaption>DEGURBA classes on the 1 km GHSL SMOD grid, 2020. Red: urban centre. Brown: dense urban cluster. Yellow: suburban or peri-urban. Light green: low and very low density rural.</figcaption>
+  </figure>
+
+  <h2>Results</h2>
+  <h3 style="font-size:1.02rem;margin:18px 0 4px">Population and built-up area</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Year</th><th>Population</th><th>Built-up area (km²)</th></tr>
+    <tr><td>2000</td><td>2,353,395</td><td>82.5</td></tr>
+    <tr><td>2010</td><td>3,438,652</td><td>91.5</td></tr>
+    <tr><td>2020</td><td>5,009,086</td><td>101.1</td></tr>
+  </table></div>
+
+  <h3 style="font-size:1.02rem;margin:18px 0 4px">SDG 11.3.1: land consumption rate vs population growth rate</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Period</th><th>Land consumption rate</th><th>Population growth rate</th><th>Ratio (LCR/PGR)</th></tr>
+    <tr><td>2000–2010</td><td>0.0103</td><td>0.0379</td><td>0.27</td></tr>
+    <tr><td>2010–2020</td><td>0.0101</td><td>0.0376</td><td>0.27</td></tr>
+    <tr><td>2000–2020</td><td>0.0102</td><td>0.0378</td><td>0.27</td></tr>
+  </table></div>
+  <p class="note">A ratio below 1 means built-up area grew more slowly than population (densification). Rates are annual, log-based.</p>
+
+  <h3 style="font-size:1.02rem;margin:18px 0 4px">DEGURBA classes, 2020</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Class</th><th>Area (km²)</th><th>Share of area</th><th>Population</th><th>Share of people</th><th>People per km²</th></tr>
+    <tr><td>Urban centre (30)</td><td>341.7</td><td>49.1%<span class="bar" style="width:49px"></span></td><td>4,864,921</td><td>97.1%</td><td>14,237</td></tr>
+    <tr><td>Dense urban cluster (23)</td><td>18.7</td><td>2.7%</td><td>43,113</td><td>0.9%</td><td>2,305</td></tr>
+    <tr><td>Semi-dense urban cluster (22)</td><td>0.2</td><td>0.0%</td><td>0</td><td>0.0%</td><td>–</td></tr>
+    <tr><td>Suburban or peri-urban (21)</td><td>115.2</td><td>16.6%</td><td>91,633</td><td>1.8%</td><td>795</td></tr>
+    <tr><td>Low density rural (12)</td><td>54.4</td><td>7.8%</td><td>8,533</td><td>0.2%</td><td>157</td></tr>
+    <tr><td>Very low density rural (11)</td><td>165.8</td><td>23.8%</td><td>887</td><td>0.0%</td><td>5</td></tr>
+  </table></div>
+  <p class="note">Class areas sum to 696 km² of the county’s 699 km². The two rural-density classes together cover about 32% of the county’s area but hold under 0.2% of its population.</p>
+
+  <h2>Method</h2>
+  <ul>
+    <li><b>Study area:</b> Nairobi County, from FAO GAUL 2015 (level 1).</li>
+    <li><b>SDG 11.3.1:</b> Land consumption rate = ln(Built-up<sub>t2</sub> / Built-up<sub>t1</sub>) / years. Population growth rate = ln(Pop<sub>t2</sub> / Pop<sub>t1</sub>) / years. The indicator is their ratio. Built-up area is the sum of GHSL built surface (GHS-BUILT-S) and population is GHS-POP, both at 100 m, for 2000, 2010 and 2020.</li>
+    <li><b>DEGURBA:</b> The GHSL Settlement Model (GHS-SMOD, 1 km grid, 2020) classifies each cell on the degree of urbanisation. I summed area by class using pixel area, and population by class by summing the 100 m GHS-POP cells inside each class.</li>
+    <li><b>Check:</b> The class populations add up to 5,009,086, equal to the county total.</li>
+  </ul>
+
+  <h2>Limitations</h2>
+  <ul>
+    <li>GHSL is modelled data. Its 2020 population for the county (5.0 million) is higher than the 2019 census count of about 4.4 million.</li>
+    <li>I used the county boundary. The official method works on a city’s urban extent, and much of the Nairobi urban area’s growth is outside the county (for example in Kiambu and Kajiado), so the result describes the county, not the whole metropolitan area.</li>
+    <li>Built surface is used as the measure of built-up area, and the results depend on this dataset.</li>
+    <li>This is a methods demonstration based on open data, not a UN-Habitat product.</li>
+  </ul>
+
+  <h2>Data and code</h2>
+  <ul>
+    <li>Joint Research Centre, Global Human Settlement Layer (GHSL) release 2023A: GHS-POP, GHS-BUILT-S and GHS-SMOD.</li>
+    <li>FAO Global Administrative Unit Layers (GAUL) 2015.</li>
+    <li>Earth Engine script: <a href="nairobi_degurba_sdg1131.js">nairobi_degurba_sdg1131.js</a></li>
+  </ul>
+  <p class="note">Next step: classify building typologies from open building footprints.</p>
+</main>
+</body>
+</html>
