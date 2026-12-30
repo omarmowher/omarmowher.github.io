@@ -194,11 +194,11 @@ function draw(ts){
  if(sel&&sel.plant!=null&&tr)tr.to.map((s,i)=>[s,i]).filter(s=>s[0]>.03).sort((a,b)=>b[0]-a[0]).slice(0,7).forEach(([s,i])=>L.push([N[i][0].replace(/ \(.*/,''),X(N[i][2]),Y(N[i][1]),4,s]));
  L.push(...lab);if(!sel)CITY.forEach((c,i)=>(c[0]!=='Marsabit'||cam.k>60)&&L.push([c[0],X(c[2]),Y(c[1]),6,2-i/99]));
  x.textBaseline='middle';x.textAlign='center';
- LAND.forEach(([s,a,b])=>{x.font=(s==='Indian Ocean'?'italic 500 14px':'600 13px')+' Archivo,sans-serif';x.fillStyle=s==='Indian Ocean'?'#3f7f9d':'#8d8494';const px=X(b),py=Y(a),w=x.measureText(s).width/2;if(px-w>4&&px+w<W-56&&py>12&&py<H-70)x.fillText(s,px,py)});
  if(!sel){x.font='600 13px Archivo,sans-serif';x.fillStyle='#8a7440';const px=X(40.550),py=Y(3.050);if(cam.k>24){x.lineWidth=4;x.strokeStyle='#f3ecdd';for(const[s,d]of[['Mostly not on',-8],['the national grid',8]]){x.strokeText(s,px,py+d);x.fillText(s,px,py+d)};used.push([px-54,py-17,px+54,py+17])}}
  L.sort((a,b)=>b[4]-a[4]).slice(0,cam.k>200?26:14).forEach(([s,a,b,r,,bg])=>{if(a<0||b<0||a>W||b>H)return;x.font=(bg?'800 17px':'600 14px')+' Archivo,sans-serif';const w=x.measureText(s).width,h=bg?21:17;
   for(const[p,q]of[[a+r+5,b],[a-r-5-w,b],[a-w/2,b-r-11],[a-w/2,b+r+11],[a+r+3,b-15],[a+r+3,b+15],[a-r-3-w,b-15],[a-r-3-w,b+15]]){const Q=[p-2,q-h/2,p+w+2,q+h/2];if(Q[0]<4||Q[2]>W-4||Q[1]<4||Q[3]>H-64||Q[2]>W-58&&Q[1]<110||used.some(u=>u[0]<Q[2]&&u[2]>Q[0]&&u[1]<Q[3]&&u[3]>Q[1]))continue;
    used.push(Q);x.textAlign='left';x.lineWidth=4;x.strokeStyle='#ffffffe6';x.strokeText(s,p,q);x.fillStyle='#1d1723';x.fillText(s,p,q);break}});
+ x.textAlign='center';LAND.forEach(([s,a,b])=>{x.font=(s==='Indian Ocean'?'italic 500 14px':'600 13px')+' Archivo,sans-serif';x.fillStyle=s==='Indian Ocean'?'#3f7f9d':'#8d8494';const px=X(b),py=Y(a),w=x.measureText(s).width/2;if(!used.some(u=>u[0]<px+w+4&&u[2]>px-w-4&&u[1]<py+9&&u[3]>py-9)&&px-w>4&&px+w<W-56&&py>12&&py<H-70)x.fillText(s,px,py)});
  if(tr&&!still.matches)ask()}
 const css0={land:col('land'),off:col('off'),sea:col('sea')};
 const ask=()=>{if(!raf)raf=requestAnimationFrame(draw)};
